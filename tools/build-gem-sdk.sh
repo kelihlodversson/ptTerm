@@ -46,6 +46,10 @@ headers=(
     mform.h gem_lifecycle.h gem_shelw.h grect.h portab.h pty_abi.h aes_tosrun_abi.h
     libvdi_display.h libvdi_surface.h libvdi_driver.h vdi_linea.h
 )
+# Newer libaes headers expose native keyboard events through these headers.
+if [[ -f "$ptos/include/aes_key_event.h" ]]; then
+    headers+=(aes_key_event.h kbd.h)
+fi
 install -d "$prefix/include" "$prefix/lib"
 for header in "${headers[@]}"; do
     install -m 644 "$ptos/include/$header" "$prefix/include/"
